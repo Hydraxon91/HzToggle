@@ -102,6 +102,9 @@ exists.
 
 ## Troubleshooting
 
+- **Back to 60Hz after changing power saving options:** changing an option on One UI's power
+  saving screen (for example **Limit CPU speed to 70%**) re-applies Samsung's 60Hz limit. Toggle
+  the app's switch off and on again afterwards. The CPU limit stays as you set it.
 - **Still 60Hz in power saving after an update or reboot:** open the app and toggle the switch off
   and on, or tap the tile. One UI updates can reset or rename these settings.
 - **"Resolution switching unavailable":** the hidden API call failed, usually after a major Android
