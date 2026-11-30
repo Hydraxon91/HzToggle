@@ -75,6 +75,7 @@ class MainActivity : Activity() {
             resolutionButton.isEnabled = false
             "Resolution switching unavailable"
         }
+        HzWidget.updateAll(this)
     }
 
     private fun dp(value: Int): Int =

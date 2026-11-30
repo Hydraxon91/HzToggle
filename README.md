@@ -17,6 +17,7 @@ different settings; see [How it works](#how-it-works).
 | **120Hz in power saving** switch | On: power saving keeps Adaptive refresh (up to 120Hz), and a small background service puts it back whenever One UI resets it. Off: the service stops and power saving limits the screen to 60Hz again, as Samsung ships it. |
 | **Resolution** button | Switches between FHD+ (1080×2340) and HD+ (720×1560). The layout keeps the same size. |
 | Quick settings tiles | **120Hz in PSM** and **Resolution**, the same two controls from the notification shade. |
+| Home screen widget | Two buttons, **Power saving** (120Hz/60Hz) and **Resolution** (FHD+/HD+). A button is highlighted when 120Hz or HD+ is on. |
 
 Power saving's other savings (CPU limit, dimmer screen, background limits) still apply.
 
@@ -66,6 +67,8 @@ To build it yourself you also need JDK 17+ and the Android SDK (Android Studio i
 - Tap the **Resolution** button to switch between HD+ and FHD+. The screen redraws for a moment.
 - Optional: pull down quick settings, tap the edit (pencil) icon and drag the **120Hz in PSM** and
   **Resolution** tiles in.
+- Optional: long-press the home screen → **Widgets** → **Hz Toggle** and place the widget. Tap
+  either half to switch it. Without the permission, a tap opens the app instead.
 
 ## Undo everything
 

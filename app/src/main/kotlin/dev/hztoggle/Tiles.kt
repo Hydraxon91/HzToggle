@@ -23,6 +23,7 @@ class PsmHzTileService : TileService() {
         }
         tile.subtitle = if (on) "120Hz" else "60Hz"
         tile.updateTile()
+        HzWidget.updateAll(this)
     }
 }
 
@@ -42,5 +43,6 @@ class ResolutionTileService : TileService() {
         tile.state = if (current == null || !HzControl.hasPermission(this)) Tile.STATE_UNAVAILABLE else Tile.STATE_ACTIVE
         tile.subtitle = current?.label ?: "Unavailable"
         tile.updateTile()
+        HzWidget.updateAll(this)
     }
 }
