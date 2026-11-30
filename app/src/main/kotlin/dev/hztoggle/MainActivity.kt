@@ -2,6 +2,7 @@ package dev.hztoggle
 
 import android.app.Activity
 import android.os.Bundle
+import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.widget.Button
@@ -50,6 +51,7 @@ class MainActivity : Activity() {
         try {
             action()
         } catch (e: Exception) {
+            Log.e("HzToggle", "Action failed", e)
             val cause = (e.cause ?: e).let { "${it.javaClass.simpleName}: ${it.message}" }
             Toast.makeText(this, cause, Toast.LENGTH_LONG).show()
         }

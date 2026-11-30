@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Point
 import android.net.Uri
+import android.os.Process
 import android.provider.Settings
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 
@@ -21,7 +22,12 @@ object HzControl {
     private const val REFRESH_MODE_KEY = "refresh_rate_mode"
     private const val MODE_ADAPTIVE = 1
     private const val DISPLAY_ID = 0
-    private const val USER_CURRENT = -2
+
+    /**
+     * This app's own user id. USER_CURRENT (-2), which `wm density` uses, needs
+     * INTERACT_ACROSS_USERS_FULL; an app may only act as its own user.
+     */
+    private val userId get() = Process.myUid() / 100_000
 
     enum class Resolution(val label: String, val width: Int, val height: Int, val density: Int) {
         HD_PLUS("HD+", 720, 1560, 320),
@@ -90,12 +96,12 @@ object HzControl {
             // Native panel size: clear the overrides instead of forcing the same values.
             wm.javaClass.getMethod("clearForcedDisplaySize", int).invoke(wm, DISPLAY_ID)
             wm.javaClass.getMethod("clearForcedDisplayDensityForUser", int, int)
-                .invoke(wm, DISPLAY_ID, USER_CURRENT)
+                .invoke(wm, DISPLAY_ID, userId)
         } else {
             wm.javaClass.getMethod("setForcedDisplaySize", int, int, int)
                 .invoke(wm, DISPLAY_ID, resolution.width, resolution.height)
             wm.javaClass.getMethod("setForcedDisplayDensityForUser", int, int, int)
-                .invoke(wm, DISPLAY_ID, resolution.density, USER_CURRENT)
+                .invoke(wm, DISPLAY_ID, resolution.density, userId)
         }
     }
 
