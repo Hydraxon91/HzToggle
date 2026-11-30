@@ -8,14 +8,14 @@ class PsmHzTileService : TileService() {
 
     override fun onClick() {
         if (HzControl.hasPermission(this)) {
-            HzControl.setHighHzInPsm(this, !HzControl.isHighHzInPsm(this))
+            HzControl.setKeepHighHz(this, !HzControl.isKeepEnabled(this))
         }
         update()
     }
 
     private fun update() {
         val tile = qsTile ?: return
-        val on = HzControl.isHighHzInPsm(this)
+        val on = HzControl.isKeepEnabled(this)
         tile.state = when {
             !HzControl.hasPermission(this) -> Tile.STATE_UNAVAILABLE
             on -> Tile.STATE_ACTIVE

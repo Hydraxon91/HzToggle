@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Point
+import android.net.Uri
 import android.provider.Settings
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 
@@ -36,6 +37,26 @@ object HzControl {
         val limit = Settings.Global.getInt(context.contentResolver, PSM_LIMIT_KEY, 1)
         val mode = Settings.Secure.getInt(context.contentResolver, REFRESH_MODE_KEY, 0)
         return limit == 0 && mode == MODE_ADAPTIVE
+    }
+
+    /** The settings KeepHzService watches for One UI resetting them. */
+    val watchedUris: List<Uri> = listOf(
+        Settings.Global.getUriFor(PSM_LIMIT_KEY),
+        Settings.Secure.getUriFor(REFRESH_MODE_KEY),
+    )
+
+    private const val PREFS = "hz_toggle"
+    private const val KEEP_KEY = "keep_high_hz"
+
+    /** Until the switch is first used, follow whatever the phone is set to now. */
+    fun isKeepEnabled(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEEP_KEY, isHighHzInPsm(context))
+
+    /** The user's switch: applies the setting and starts or stops the watcher that keeps it applied. */
+    fun setKeepHighHz(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEEP_KEY, enabled).apply()
+        setHighHzInPsm(context, enabled)
+        KeepHzService.sync(context)
     }
 
     fun setHighHzInPsm(context: Context, enabled: Boolean) {

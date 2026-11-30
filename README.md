@@ -14,7 +14,7 @@ different settings; see [How it works](#how-it-works).
 
 | Control | What it does |
 | --- | --- |
-| **120Hz in power saving** switch | On: power saving keeps Adaptive refresh (up to 120Hz). Off: power saving limits the screen to 60Hz again, as Samsung ships it. |
+| **120Hz in power saving** switch | On: power saving keeps Adaptive refresh (up to 120Hz), and a small background service puts it back whenever One UI resets it. Off: the service stops and power saving limits the screen to 60Hz again, as Samsung ships it. |
 | **Resolution** button | Switches between FHD+ (1080×2340) and HD+ (720×1560). The layout keeps the same size. |
 | Quick settings tiles | **120Hz in PSM** and **Resolution**, the same two controls from the notification shade. |
 
@@ -89,8 +89,15 @@ The app writes two values:
 | `global pms_settings_refresh_rate_enabled` | `0` | power saving doesn't limit the refresh rate (`1` = Samsung's 60Hz limit) |
 | `secure refresh_rate_mode` | `1` | Motion smoothness = Adaptive (`0` = Standard, 60Hz) |
 
-The setting stays in place when power saving is turned off and on again, so nothing needs to run in
-the background.
+The setting survives turning power saving off and on, but One UI writes the 60Hz limit back
+whenever you change an option on its power saving screen (for example **Limit CPU speed to 70%**).
+While the switch is on, a foreground service watches both settings and rewrites them the moment One
+UI changes them. It does no work in between, so its battery cost is negligible. It starts again after
+a reboot.
+
+The service needs an ongoing notification. Android hides it if the app isn't allowed to post
+notifications, and the service keeps running; you can also turn off just the **Keeping 120Hz**
+channel in the app's notification settings.
 
 **Resolution.** The app calls the same system function as `adb shell wm size`
 (`IWindowManager.setForcedDisplaySize`). Android hides that function from normal apps, so the app
@@ -102,11 +109,12 @@ exists.
 
 ## Troubleshooting
 
-- **Back to 60Hz after changing power saving options:** changing an option on One UI's power
-  saving screen (for example **Limit CPU speed to 70%**) re-applies Samsung's 60Hz limit. Toggle
-  the app's switch off and on again afterwards. The CPU limit stays as you set it.
-- **Still 60Hz in power saving after an update or reboot:** open the app and toggle the switch off
-  and on, or tap the tile. One UI updates can reset or rename these settings.
+- **Back to 60Hz after changing power saving options:** the background service should fix this
+  within a moment. If it doesn't, open the app once, which restarts the service. Battery
+  optimisation set to **Restricted** for Hz Toggle can stop it, so leave it on **Optimised** or
+  **Unrestricted**.
+- **Still 60Hz in power saving after a One UI update:** One UI updates can reset or rename these
+  settings. Open the app and toggle the switch off and on.
 - **"Resolution switching unavailable":** the hidden API call failed, usually after a major Android
   update. Use `adb shell wm size 720x1560` instead.
 - **`adb devices` shows `unauthorized`:** unlock the phone and accept the USB debugging prompt.

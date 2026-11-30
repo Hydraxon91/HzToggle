@@ -23,7 +23,7 @@ class MainActivity : Activity() {
         hzSwitch = Switch(this).apply {
             text = "120Hz in power saving"
             textSize = 18f
-            setOnClickListener { attempt { HzControl.setHighHzInPsm(this@MainActivity, isChecked) } }
+            setOnClickListener { attempt { HzControl.setKeepHighHz(this@MainActivity, isChecked) } }
         }
         resolutionButton = Button(this).apply {
             setOnClickListener { attempt { HzControl.setResolution(HzControl.otherResolution()) } }
@@ -65,7 +65,8 @@ class MainActivity : Activity() {
         }
         hzSwitch.isEnabled = granted
         resolutionButton.isEnabled = granted
-        hzSwitch.isChecked = HzControl.isHighHzInPsm(this)
+        hzSwitch.isChecked = HzControl.isKeepEnabled(this)
+        KeepHzService.sync(this)
         resolutionButton.text = try {
             "Resolution: ${HzControl.currentResolution().label} (tap to switch to ${HzControl.otherResolution().label})"
         } catch (e: Exception) {
